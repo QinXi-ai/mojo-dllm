@@ -168,6 +168,15 @@ logits match main on all 84 rows (`bench/checks/2026-10-13-gemm4-logits.json`).
 That the gain comes from overlapping the loads with compute is the reading
 the numbers fit; no hardware counters were collected to confirm it.
 
+On an RTX 6000D, Mojo 1.1.0 can launch a 64 KiB dynamic shared tile with
+`external_memory`, `shared_mem_bytes` and `MAX_DYNAMIC_SHARED_SIZE_BYTES`.
+The 16-byte `async_copy` zero-fills both a partial chunk and a whole missing
+chunk. On the 68-word activation stride, `ld_matrix` x2 returns the two
+packed B words for eight tokens in the order the Q4_K kernel consumes them.
+The x4 form returns the words for two consecutive eight-token tiles. The probes and
+their negative controls are recorded in
+`bench/checks/2026-11-29-mojo-gpu-primitives.json`.
+
 **Q6_K: the same layout and prefetch.** The Q6_K kernel took the route the
 Q4_K one did. A block of 64 rows copies each row's 224 bytes (low nibbles,
 high bits, 16 int8 group scales, d) into shared memory as they are, in 16-byte
