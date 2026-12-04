@@ -170,6 +170,8 @@ the numbers fit; no hardware counters were collected to confirm it.
 
 On an RTX 6000D, Mojo 1.1.0 can launch a 64 KiB dynamic shared tile with
 `external_memory`, `shared_mem_bytes` and `MAX_DYNAMIC_SHARED_SIZE_BYTES`.
+A static 64 KiB `unsafe_stack_allocation` also built and ran on sm_120.
+The static probe has not been run on sm_86.
 The 16-byte `async_copy` zero-fills both a partial chunk and a whole missing
 chunk. On the 68-word activation stride, `ld_matrix` x2 returns the two
 packed B words for eight tokens in the order the Q4_K kernel consumes them.
@@ -200,7 +202,7 @@ when activation buffers are created, not on every GEMM call.
 
 The LM head's small row count still uses the narrow tile. The available token
 widths remain 32, 64 and 80; 80 is the widest whose shared memory fits the
-48 KiB static allocation limit. Weight layout, activation quantization and
+48 KiB budget used by this dispatch rule. Weight layout, activation quantization and
 accumulation order are unchanged. Token tiles of one weight tile run back to
 back, so they read it through L2. The exact cross-width GPU test also covers
 ragged token counts and partial weight-row tiles.
