@@ -133,5 +133,5 @@
     }
   },
   "logits_protocol": "scripts/compare_logits.py with model-specific mask token and max_abs over the same GPU arrays. First benchmark prompt plus 64 mask tokens. Base/new comparison.",
-  "interpretation": ["At 276 and 320 tokens every timed projection uses the same tile in both builds. The sweep gives no crossover for a length cap.", "At 155 tokens both builds use BN32 for Dream's 3584 and 512 output rows, BN80 for 18944 rows, and BN32 on the 32-token tail. Q4_K device time is stable. Whole-step Dream timing changes sign across protocols on the shared host."]
+  "interpretation": ["The Q4_K gains at 40 and 148 tokens exceed the 4.07% variation at 96 tokens, where both builds select the same tiles. The changes at 56 and 200 tokens are comparable to that control.", "At 276 and 320 tokens every timed projection uses the same tile in both builds. The sweep gives no crossover for a length cap.", "At 155 tokens both builds use BN32 for Dream's 3584 and 512 output rows, BN80 for 18944 rows, and BN32 on the 32-token tail. Q4_K device time is stable. Whole-step Dream timing changes sign across protocols on the shared host."]
 }
