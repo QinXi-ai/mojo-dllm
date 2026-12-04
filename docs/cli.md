@@ -106,6 +106,8 @@ the file omits a key, the sampler uses the fallback in the flag table above.
 | `diffusion.eb_stability_threshold` | UINT32 | `--eb-stability` |
 | `diffusion.eb_confidence_threshold` | FLOAT32 | `--eb-confidence` |
 
+If a converter writes one of these keys with a different GGUF type, the loader refuses the file.
+
 The `--eb-*` flags belong to DiffusionGemma and every other model refuses them by name. The parser accepts them, but `run` stops on a `diffusion-gemma` file until the model is wired into the generation loop (see [Introduction](introduction.md)). It refuses the file once its header is read, before the tokenizer is built, with ``diffusion-gemma does not run on this model: `run` waits for the model to be wired into the generation loop (#277), so use `logits` (CPU) until then``, so the `--eb-*` flags have no effect yet; `run --help` says so. Only `logits` runs that architecture. The forward pass (#64) and the entropy-bounded loop (#65) are written; #277 tracks joining them. Once it lands, DiffusionGemma's `--json` reports `"stopped_early": true` when the stop rule ends the run before `--eb-steps` steps.
 
 ### Visual output
